@@ -1,7 +1,10 @@
-import type { Game, Player } from "@/types/game";
+import type { Game, Player, Scoreboard } from "@/types/game";
 
 const STORAGE_KEY = "imposter-game";
 const PLAYERS_KEY = "imposter-players";
+const SCOREBOARD_KEY = "imposter-scoreboard";
+
+const EMPTY_SCOREBOARD: Scoreboard = { crew: 0, imposter: 0 };
 
 export function saveGame(game: Game) {
   if (typeof window === "undefined") {
@@ -78,4 +81,36 @@ export function clearPlayers() {
 
   window.localStorage.removeItem(PLAYERS_KEY);
 }
+
+export function loadScoreboard(): Scoreboard {
+  if (typeof window === "undefined") {
+    return { ...EMPTY_SCOREBOARD };
+  }
+
+  const storedValue = window.localStorage.getItem(SCOREBOARD_KEY);
+
+  if (!storedValue) {
+    return { ...EMPTY_SCOREBOARD };
+  }
+
+  try {
+    const parsed = JSON.parse(storedValue) as Partial<Scoreboard>;
+    return { crew: parsed.crew ?? 0, imposter: parsed.imposter ?? 0 };
+  } catch {
+    return { ...EMPTY_SCOREBOARD };
+  }
+}
+
+export function saveScoreboard(scoreboard: Scoreboard) {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  window.localStorage.setItem(SCOREBOARD_KEY, JSON.stringify(scoreboard));
+}
+
+export function resetScoreboard() {
+  saveScoreboard({ ...EMPTY_SCOREBOARD });
+}
+
 

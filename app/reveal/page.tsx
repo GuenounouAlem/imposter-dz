@@ -64,15 +64,20 @@ export default function RevealPage() {
 
   if (game.currentReveal >= game.players.length) {
     return (
-      <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-4 py-8 text-zinc-100">
-        <div className="rounded-3xl border border-zinc-800 bg-zinc-900/80 p-6 text-center">
-          <h1 className="text-2xl font-semibold">Tout le monde connaît son rôle.</h1>
-          <p className="mt-3 text-sm text-zinc-400">
+      <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-5 py-8 animate-fade-in">
+        <div className="animate-pop rounded-3xl border border-white/12 bg-white/[0.06] p-7 text-center shadow-xl shadow-black/25 backdrop-blur-md">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/30">
+            <svg className="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+              <path d="M12 2l1.9 5.6L19.5 9l-5.6 1.9L12 16.5l-1.9-5.6L4.5 9l5.6-1.4L12 2Z" />
+            </svg>
+          </div>
+          <h1 className="text-2xl font-black text-white">Tout le monde connaît son rôle.</h1>
+          <p className="mt-3 text-sm text-zinc-300">
             Amusez-vous ! Faites passer le téléphone et lancez une nouvelle manche quand vous êtes
             prêts.
           </p>
           <div className="mt-6 space-y-3">
-            <Button type="button" onClick={() => router.push("/play")}>
+            <Button type="button" size="lg" onClick={() => router.push("/play")}>
               Continuer la partie
             </Button>
             <Button type="button" variant="secondary" onClick={startNewGame}>
@@ -85,10 +90,13 @@ export default function RevealPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-4 py-8 text-zinc-100">
+    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-5 py-8 animate-fade-in">
       <div className="mb-6 text-center">
-        <p className="text-sm uppercase tracking-[0.24em] text-zinc-500">Révélation</p>
-        <h1 className="mt-2 text-3xl font-semibold">{currentPlayer?.name}</h1>
+        <p className="text-xs uppercase tracking-[0.24em] text-fuchsia-200/70">Révélation</p>
+        <h1 className="mt-2 text-3xl font-black text-white">{currentPlayer?.name}</h1>
+        <p className="mt-1 text-sm text-zinc-400">
+          {game.currentReveal + 1} / {game.players.length}
+        </p>
       </div>
 
       {currentPlayer ? (

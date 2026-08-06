@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/Button";
+import { UsersIcon } from "@/components/icons";
 import PlayerInput from "@/components/PlayerInput";
 import { createGame } from "@/lib/game";
 import { loadPlayers, saveGame, savePlayers } from "@/lib/storage";
@@ -70,11 +71,18 @@ export default function PlayersPage() {
   };
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-4 py-8 text-zinc-100">
+    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-5 py-8 animate-fade-in">
       <div className="mb-6">
-        <p className="text-sm uppercase tracking-[0.24em] text-zinc-500">Jeu de société</p>
-        <h1 className="mt-2 text-3xl font-semibold">Joueurs</h1>
-        <p className="mt-2 text-sm text-zinc-400">Ajoutez de 3 à 20 joueurs, puis lancez la manche.</p>
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-fuchsia-200/70">
+          <UsersIcon className="h-4 w-4" />
+          Jeu de société
+        </div>
+        <h1 className="mt-2 bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-3xl font-black text-transparent">
+          Joueurs
+        </h1>
+        <p className="mt-2 text-sm text-zinc-300">
+          Ajoutez de 3 à 20 joueurs, puis lancez la manche.
+        </p>
       </div>
 
       <PlayerInput
@@ -87,7 +95,7 @@ export default function PlayersPage() {
       />
 
       <div className="mt-4">
-        <Button type="button" variant="secondary" onClick={() => router.push("/")}>
+        <Button type="button" variant="ghost" onClick={() => router.push("/")}>
           Retour à l&apos;accueil
         </Button>
       </div>
