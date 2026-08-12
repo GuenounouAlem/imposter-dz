@@ -27,7 +27,7 @@ export default function ResultsPage() {
     }
 
     setGame(normalized);
-    setScoreboard(loadScoreboard());
+    setScoreboard(loadScoreboard(normalized.mode || "imposter"));
   }, [router]);
 
   const playAgain = () => {
@@ -35,18 +35,25 @@ export default function ResultsPage() {
       return;
     }
 
-    const newGame = createGame(game.players);
-    saveGame(newGame);
+    const newRound = createGame(
+      game.players,
+      game.mode,
+      game.mode === "undercover" ? { category: game.category } : undefined
+    );
+    saveGame(newRound);
     router.push("/reveal");
   };
 
   const newGame = () => {
     clearGame();
-    router.push("/players");
+    router.push("/");
   };
 
   const resetScore = () => {
-    resetScoreboard();
+    if (!game) {
+      return;
+    }
+    resetScoreboard(game.mode);
     setScoreboard({ crew: 0, imposter: 0 });
   };
 
@@ -55,8 +62,12 @@ export default function ResultsPage() {
   }
 
   const { results } = game;
-  const imposter = game.players.find((player) => player.id === results.imposterId);
   const crewWins = results.winner === "crew";
+  const isUndercover = game.mode === "undercover";
+  const specialLabel = isUndercover ? "l'undercover" : "l'imposteur";
+  const specials = isUndercover
+    ? game.players.filter((player) => player.role === "undercover")
+    : game.players.filter((player) => player.role === "imposter");
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col px-5 py-8 animate-fade-in">
@@ -87,13 +98,15 @@ export default function ResultsPage() {
         </div>
         <p className="text-xs uppercase tracking-[0.24em] text-white/70">Résultats</p>
         <h1 className="mt-1 text-3xl font-black text-white">
-          {crewWins ? "Les civils gagnent !" : "L'imposteur gagne !"}
+          {crewWins ? "Les civils gagnent !" : isUndercover ? "L'undercover gagne !" : "L'imposteur gagne !"}
         </h1>
         <p className="mt-2 text-sm text-white/80">
           {results.tied
-            ? "Ex æquo : l'imposteur n'est pas démasqué."
-            : imposter
-              ? `L'imposteur était ${imposter.name}.`
+            ? `Ex æquo : ${specialLabel} n'est pas démasqué.`
+            : specials.length > 0
+              ? isUndercover
+                ? `L'undercover était ${specials.map((s) => s.name).join(", ")} – Mot B : ${game.wordB}`
+                : `L'imposteur était ${specials[0].name}.`
               : ""}
         </p>
       </div>
@@ -115,7 +128,9 @@ export default function ResultsPage() {
             <SkullIcon className="h-6 w-6" />
           </span>
           <div>
-            <p className="text-xs uppercase tracking-wide text-zinc-300">Imposteur</p>
+            <p className="text-xs uppercase tracking-wide text-zinc-300">
+              {isUndercover ? "Undercover" : "Imposteur"}
+            </p>
             <p className="text-3xl font-black text-rose-300">
               <CountUp value={scoreboard.imposter} />
             </p>
@@ -157,7 +172,13 @@ export default function ResultsPage() {
               <Avatar name={player.name} index={game.players.indexOf(player)} />
               <div>
                 <p className="font-semibold text-white">{player.name}</p>
-                {player.role === "imposter" ? (
+                {isUndercover ? (
+                  player.role === "undercover" ? (
+                    <p className="text-sm text-rose-300">Undercover – Mot B : {player.word}</p>
+                  ) : (
+                    <p className="text-sm text-zinc-300">Mot A : {player.word}</p>
+                  )
+                ) : player.role === "imposter" ? (
                   <p className="text-sm text-rose-300">Imposteur – Indice : {player.hint}</p>
                 ) : (
                   <p className="text-sm text-zinc-300">Mot : {player.word}</p>

@@ -1,4 +1,6 @@
-export type PlayerRole = "player" | "imposter";
+export type GameMode = "imposter" | "undercover";
+
+export type PlayerRole = "player" | "imposter" | "undercover";
 
 export type GamePhase = "playing" | "voting" | "results";
 
@@ -26,11 +28,17 @@ export interface Game {
   currentReveal: number;
   selectedWord: string;
   selectedHint: string;
+  mode: GameMode;
   phase: GamePhase;
   votes: Record<string, string>;
   votingOrder: string[];
   currentVoterIndex: number;
   results?: RoundResults;
+  // Undercover-specific fields
+  category?: string;
+  wordA?: string;
+  wordB?: string;
+  undercoverCount?: number;
 }
 
 export interface Scoreboard {
@@ -41,5 +49,10 @@ export interface Scoreboard {
 export interface WordEntry {
   word: string;
   hint: string;
+}
+
+export interface UndercoverCategory {
+  category: string;
+  words: string[];
 }
 

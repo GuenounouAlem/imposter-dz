@@ -6,7 +6,7 @@ import Button from "@/components/Button";
 import PlayerCardView from "@/components/PlayerCardView";
 import Avatar from "@/components/Avatar";
 import { EyeIcon, VoteIcon, CheckIcon, ArrowLeftIcon } from "@/components/icons";
-import { computeRoundResults, normalizeGame } from "@/lib/game";
+import { computeRoundResults, computeUndercoverRoundResults, normalizeGame } from "@/lib/game";
 import { clearGame, loadGame, loadScoreboard, saveGame, saveScoreboard } from "@/lib/storage";
 import type { Game, Scoreboard } from "@/types/game";
 
@@ -31,7 +31,7 @@ export default function PlayPage() {
     }
 
     setGame(normalized);
-    setScoreboard(loadScoreboard());
+    setScoreboard(loadScoreboard(normalized.mode));
   }, [router]);
 
   // Reset the selected target each time the phone is handed to a new voter.
@@ -118,14 +118,17 @@ export default function PlayPage() {
       return;
     }
 
-    const results = computeRoundResults(game);
-    const currentScoreboard = loadScoreboard();
+    const results =
+      game.mode === "undercover"
+        ? computeUndercoverRoundResults(game)
+        : computeRoundResults(game);
+    const currentScoreboard = loadScoreboard(game.mode);
     const updatedScoreboard =
       results.winner === "crew"
         ? { crew: currentScoreboard.crew + 1, imposter: currentScoreboard.imposter }
         : { crew: currentScoreboard.crew, imposter: currentScoreboard.imposter + 1 };
 
-    saveScoreboard(updatedScoreboard);
+    saveScoreboard(updatedScoreboard, game.mode);
 
     const updatedGame: Game = {
       ...game,

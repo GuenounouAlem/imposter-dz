@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Button from "@/components/Button";
 import Avatar from "@/components/Avatar";
-import { CheckIcon, LockIcon, SkullIcon } from "@/components/icons";
+import { CheckIcon, LockIcon, SkullIcon, UndercoverIcon } from "@/components/icons";
 import type { Player } from "@/types/game";
 
 interface PlayerCardViewProps {
@@ -53,17 +53,27 @@ export default function PlayerCardView({ player, onClose }: PlayerCardViewProps)
 
             <div className="mt-4">
               {player.role === "imposter" ? (
-                <div className="animate-reveal-imposter overflow-hidden rounded-2xl bg-gradient-to-br from-rose-600/80 via-red-600/70 to-rose-700/80 p-6 shadow-2xl shadow-rose-600/40">
+                <div className="animate-reveal-imposter overflow-hidden rounded-2xl bg-gradient-to-br from-rose-600/80 via-red-600/70 to-rose-700/80 p-6 text-center shadow-2xl shadow-rose-600/40">
                   <div className="mx-auto mb-3 flex h-14 w-14 animate-shake items-center justify-center rounded-full bg-white/20 text-white">
                     <SkullIcon className="h-8 w-8" />
                   </div>
-                  <p className="text-2xl font-black uppercase text-white">
+                  <p className="text-2xl font-black uppercase tracking-wide text-white">
                     Vous êtes l&apos;imposteur
                   </p>
                   <p className="mt-3 text-sm text-rose-100/90">Indice : {player.hint}</p>
                 </div>
+              ) : player.role === "undercover" ? (
+                <div className="animate-reveal-undercover overflow-hidden rounded-2xl bg-gradient-to-br from-sky-600/80 via-cyan-600/70 to-sky-700/80 p-6 text-center shadow-2xl shadow-sky-600/40">
+                  <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-white/20 text-white">
+                    <UndercoverIcon className="h-8 w-8" />
+                  </div>
+                  <p className="text-2xl font-black uppercase tracking-wide text-white">
+                    Vous êtes l&apos;undercover
+                  </p>
+                  <p className="mt-3 text-sm text-sky-100/90">Mot B : {player.word}</p>
+                </div>
               ) : (
-                <div className="animate-reveal-word rounded-2xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/20 to-teal-500/10 p-6">
+                <div className="animate-reveal-word rounded-2xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/20 to-teal-500/10 p-6 text-center">
                   <p className="text-xs uppercase tracking-[0.2em] text-emerald-200/80">
                     Votre mot
                   </p>
@@ -83,4 +93,3 @@ export default function PlayerCardView({ player, onClose }: PlayerCardViewProps)
     </div>
   );
 }
-

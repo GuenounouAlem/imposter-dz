@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/Button";
 import RevealCard from "@/components/RevealCard";
+import { normalizeGame } from "@/lib/game";
 import { loadGame, saveGame } from "@/lib/storage";
-import type { Game, Player } from "@/types/game";
+import type { Game } from "@/types/game";
 
 export default function RevealPage() {
   const router = useRouter();
@@ -19,7 +20,7 @@ export default function RevealPage() {
       return;
     }
 
-    setGame(stored);
+    setGame(normalizeGame(stored));
   }, [router]);
 
   const currentPlayer = useMemo(() => {
@@ -55,7 +56,7 @@ export default function RevealPage() {
   };
 
   const startNewGame = () => {
-    router.push("/players");
+    router.push("/");
   };
 
   if (!game) {
@@ -100,7 +101,13 @@ export default function RevealPage() {
       </div>
 
       {currentPlayer ? (
-        <RevealCard player={currentPlayer} revealed={revealed} onReveal={reveal} onHide={hide} />
+        <RevealCard
+          player={currentPlayer}
+          revealed={revealed}
+          onReveal={reveal}
+          onHide={hide}
+          mode={game.mode}
+        />
       ) : null}
     </main>
   );

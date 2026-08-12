@@ -1,8 +1,10 @@
-import type { Game, Player, Scoreboard } from "@/types/game";
+import type { Game, GameMode, Player, Scoreboard } from "@/types/game";
 
 const STORAGE_KEY = "imposter-game";
 const PLAYERS_KEY = "imposter-players";
 const SCOREBOARD_KEY = "imposter-scoreboard";
+const UNDERCOVER_SCOREBOARD_KEY = "undercover-scoreboard";
+const PENDING_MODE_KEY = "imposter-pending-mode";
 
 const EMPTY_SCOREBOARD: Scoreboard = { crew: 0, imposter: 0 };
 
@@ -82,12 +84,13 @@ export function clearPlayers() {
   window.localStorage.removeItem(PLAYERS_KEY);
 }
 
-export function loadScoreboard(): Scoreboard {
+export function loadScoreboard(mode: GameMode = "imposter"): Scoreboard {
   if (typeof window === "undefined") {
     return { ...EMPTY_SCOREBOARD };
   }
 
-  const storedValue = window.localStorage.getItem(SCOREBOARD_KEY);
+  const key = mode === "undercover" ? UNDERCOVER_SCOREBOARD_KEY : SCOREBOARD_KEY;
+  const storedValue = window.localStorage.getItem(key);
 
   if (!storedValue) {
     return { ...EMPTY_SCOREBOARD };
@@ -101,16 +104,40 @@ export function loadScoreboard(): Scoreboard {
   }
 }
 
-export function saveScoreboard(scoreboard: Scoreboard) {
+export function saveScoreboard(scoreboard: Scoreboard, mode: GameMode = "imposter") {
   if (typeof window === "undefined") {
     return;
   }
 
-  window.localStorage.setItem(SCOREBOARD_KEY, JSON.stringify(scoreboard));
+  const key = mode === "undercover" ? UNDERCOVER_SCOREBOARD_KEY : SCOREBOARD_KEY;
+  window.localStorage.setItem(key, JSON.stringify(scoreboard));
 }
 
-export function resetScoreboard() {
-  saveScoreboard({ ...EMPTY_SCOREBOARD });
+export function resetScoreboard(mode: GameMode = "imposter") {
+  saveScoreboard({ ...EMPTY_SCOREBOARD }, mode);
 }
+
+export function setPendingMode(mode: GameMode) {
+  if (typeof window === "undefined") {
+    return;
+  }
+  window.localStorage.setItem(PENDING_MODE_KEY, mode);
+}
+
+export function getPendingMode(): GameMode {
+  if (typeof window === "undefined") {
+    return "imposter";
+  }
+  const value = window.localStorage.getItem(PENDING_MODE_KEY);
+  return value === "undercover" ? "undercover" : "imposter";
+}
+
+export function clearPendingMode() {
+  if (typeof window === "undefined") {
+    return;
+  }
+  window.localStorage.removeItem(PENDING_MODE_KEY);
+}
+
 
 

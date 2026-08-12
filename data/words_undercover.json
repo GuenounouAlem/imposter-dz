@@ -1,0 +1,114 @@
+{
+  "Football": [
+    "Mahrez", "Slimani", "Bounedjah", "Belaili", "Bensebaini", "Feghouli",
+    "Atal", "Mandi", "Delort", "Boudaoui", "Brahimi", "Ounas", "Belmadi",
+    "USMA", "MCA", "JSK", "CRB", "ESS", "CSC", "NAHD", "Fennecs", "CAN"
+  ],
+  "Rap": [
+    "Soolking", "Didine Canon 16", "DJ Kayz", "DJ Rafik", "L'Algérino"
+  ],
+  "Rai_Chaabi": [
+    "Cheb Khaled", "Cheb Bilal", "Cheb Hasni", "Cheb Mami", "Cheikha Rimitti",
+    "Raina Rai", "Houari Dauphin", "Amazigh Kateb"
+  ],
+  "Influenceurs": [
+    "Mnanouk", "Numidia", "Zack Nani", "Reda Kessri"
+  ],
+  "Humoristes": [
+    "Fellag", "Sami Fellag"
+  ],
+  "Makla": [
+    "Couscous", "Chakhchoukha", "Rechta", "Hrira", "Chorba", "Mloukhia",
+    "Doubara", "Mechoui", "Merguez", "Brik", "Bourek", "Cachir", "Dolma",
+    "Mhadjeb"
+  ],
+  "Khobz": [
+    "Khobz", "Kesra", "Meloui", "Baghrir"
+  ],
+  "Desserts": [
+    "Zlabia", "Makroud", "Griwech", "Kalb el louz", "Baklawa", "Tcharek"
+  ],
+  "Boissons": [
+    "Hamoud Boualem", "Selecto", "Raibi Jamila", "Lben", "Atay", "Café Maure",
+    "Rouiba", "Ramy"
+  ],
+  "Khodra": [
+    "Maticha", "Batata", "Besla", "Thoum", "Felfel", "Jelbana", "Zitoune"
+  ],
+  "Fakia": [
+    "Tmer", "Della3", "Kermous", "Rmen", "Tfah"
+  ],
+  "Hayawanat": [
+    "Fennec", "Jmel", "Kelb", "Chat", "Hout", "Sbaa", "Djaj", "Ghanmi",
+    "Bagra", "Ma3za", "Namla", "Debban", "Nahla", "Hamama", "Th3lab", "Dib"
+  ],
+  "Tomobilat": [
+    "Clio", "Symbol", "Kangoo", "Doblo", "404", "Fiat", "Picanto", "Atos",
+    "206", "207", "208", "406", "Partner", "Berlingo", "Hilux", "Golf",
+    "Logan", "Duster"
+  ],
+  "Transport": [
+    "Babour", "Tramway", "Taxi", "Métro Alger", "Bus"
+  ],
+  "Villes": [
+    "Alger", "Oran", "Constantine", "Annaba", "Bejaia", "Ghardaia", "Tipaza",
+    "Tlemcen", "Blida", "Setif", "Batna", "Biskra"
+  ],
+  "Lieux": [
+    "Bab El Oued", "Bab Dzair", "Didouche Mourad", "La Casbah",
+    "Riadh El Feth", "Jardin d'Essai", "Kadous Plage", "Aïn Taya"
+  ],
+  "Commerce": [
+    "Souk", "Boulangerie", "Pharmacie", "Hammam", "Café", "Loto"
+  ],
+  "Nature": [
+    "Tassili", "Hoggar", "Sma", "Bhar", "Wed", "Jbel"
+  ],
+  "Sahra": [
+    "Taghit", "Erg", "Chott", "Palmeraie"
+  ],
+  "Meteo": [
+    "Chita", "Chems", "Rih", "Telj", "Sakhana", "Berd"
+  ],
+  "Entreprises": [
+    "Djezzy", "Mobilis", "Ooredoo", "Sonelgaz", "Algérie Télécom", "Cevital",
+    "Condor", "Cristor", "Iris"
+  ],
+  "Applications": [
+    "Yassir", "Temtem", "BaridiMob", "Jumia DZ"
+  ],
+  "Flouss": [
+    "CCP", "Edahabia", "Dinar", "Chkara"
+  ],
+  "Idara": [
+    "ANEM", "APC", "Daïra", "Wilaya", "CNAS"
+  ],
+  "Darija": [
+    "Kho", "Sahbi", "Wallah", "Nchallah", "Bezzaf", "Chwiya", "Yarhamou",
+    "Tbarkallah"
+  ],
+  "Hwayej": [
+    "Burnous", "Chechia"
+  ],
+  "Adwat": [
+    "Sebsi", "Chicha", "Gas3a", "Mahraz", "Tabouna", "Kanoun"
+  ],
+  "A3yad": [
+    "Ramdan", "L3id", "Achoura", "Yennayer", "Mawlid"
+  ],
+  "Tradition": [
+    "Henna", "3ers", "Sbou3"
+  ],
+  "Jeux": [
+    "PlayStation", "PUBG", "Free Fire", "Ludo Star"
+  ],
+  "Reseaux": [
+    "TikTok", "Facebook", "Instagram"
+  ],
+  "Metiers": [
+    "Bezzaz", "Nadjar", "Hallak", "Taxieur"
+  ],
+  "Instruments": [
+    "Derbouka", "Bendir", "Mandole"
+  ]
+}
